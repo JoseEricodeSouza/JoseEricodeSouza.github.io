@@ -1,52 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Preload large background image file below. -->
+  <!-- No preload needed: hero-still.jpg is used as the video poster. -->
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jose Erico 78589 | Portfolio Project | Snazzy Fashion</title>
   <meta name="description" content="Fashions you will love at prices you can afford. Look great. Feel fantastic.">
+  <!-- Paste Google Fonts below -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Link to Tailwind CSS CDN -->
+  <!-- This completed version uses standard CSS and does not require the Tailwind CDN. -->
+
+  <!-- Paste all CSS styles here -->
   <style>
-    :root { --green: #086653; --light-grey: #e9ecef; --ink: #171717; }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'Playfair Display', Georgia, serif; color: var(--ink); background: white; }
-    h1, h2, h3, p { margin-top: 0; }
-    a { color: inherit; }
-    .fashion-hero { position: relative; min-height: 490px; height: 50vw; max-height: 650px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #312821 url('assets/videos/hero-still.jpg') center / cover no-repeat; text-align: center; color: #fff; }
-    .fashion-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .fashion-hero::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.32); }
-    .fashion-hero-content { position: relative; z-index: 1; padding: 28px 20px; }
-    .fashion-hero h1 { margin: 0 0 6px; font-size: clamp(3.2rem, 8.7vw, 7.3rem); line-height: 1.08; font-weight: 700; }
-    .fashion-hero p { margin: 0; font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.4; }
-    .fashion-intro, .happy-customers { color: #fff; background: var(--green); text-align: center; }
-    .fashion-intro { padding: 64px 22px 62px; }
-    .intro-container { max-width: 700px; margin: auto; }
-    .fashion-intro h2 { font-size: clamp(2.2rem, 4vw, 3.35rem); margin-bottom: 20px; }
-    .fashion-intro p { font-size: 1.15rem; line-height: 1.7; margin: auto; }
-    .fashion-intro a { text-decoration: underline; text-underline-offset: 3px; }
-    .fashion-product { padding: 72px 22px 62px; background: #fff; }
-    .fashion-product.is-grey { background: var(--light-grey); }
-    .product-container { width: min(100%, 660px); margin: 0 auto; }
-    .fashion-product h2 { font-size: clamp(2.2rem, 3.6vw, 3.1rem); line-height: 1.15; margin-bottom: 23px; }
-    .fashion-product p { font-size: 1.07rem; line-height: 1.65; margin-bottom: 20px; }
-    .product-image { display: block; width: min(100%, 620px); height: auto; max-height: 390px; object-fit: cover; margin: 18px 0 20px; }
-    .shop-link { display: inline-block; background: #080808; color: #fff; border-radius: 100px; padding: 10px 24px; font: 700 .88rem 'Playfair Display', Georgia, serif; text-decoration: none; }
-    .shop-link:hover, .shop-link:focus-visible { background: #333; }
-    .happy-customers { padding: 65px 24px 72px; }
-    .happy-customers h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.1; margin-bottom: 8px; }
-    .happy-customers .subtitle { font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.35; margin: 0 auto 34px; max-width: 490px; }
-    .benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 880px; margin: 0 auto; }
-    .benefit svg { width: 40px; height: 40px; margin: 0 auto 13px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .benefit h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .benefit p { font-size: .86rem; line-height: 1.5; margin: 0; }
-    @media (max-width: 700px) { .fashion-hero { height: 51vw; min-height: 285px; } .fashion-hero h1 { font-size: clamp(2.6rem, 9.5vw, 4.5rem); } .fashion-intro, .happy-customers { padding: 46px 22px; } .fashion-product { padding: 46px 22px; } .benefits { grid-template-columns: repeat(2, 1fr); gap: 30px 18px; } }
-    @media (max-width: 420px) { .fashion-hero { min-height: 260px; } .fashion-hero h1 { font-size: 2.7rem; } .fashion-hero p { font-size: 1rem; } .benefits { grid-template-columns: 1fr 1fr; gap: 22px 12px; } .benefit h3 { font-size: .93rem; } .benefit p { font-size: .77rem; } }
+    :root {
+        --green: #086653;
+        --light-grey: #e9ecef;
+        --ink: #171717;
+    }
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        color: var(--ink);
+        background: white;
+    }
+    h1, h2, h3, p {
+        margin-top: 0;
+    }
+    a {
+        color: inherit;
+    }
+    .fashion-hero {
+        position: relative;
+        min-height: 490px;
+        height: 50vw;
+        max-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #312821 url("assets/videos/hero-still.jpg") center / cover no-repeat;
+        text-align: center;
+        color: #fff;
+    }
+    .fashion-hero video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .fashion-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.32);
+    }
+    .fashion-hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 28px 20px;
+    }
+    .fashion-hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(3.2rem, 8.7vw, 7.3rem);
+        line-height: 1.08;
+        font-weight: 700;
+    }
+    .fashion-hero p {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.5vw, 2rem);
+        line-height: 1.4;
+    }
+    .fashion-intro, .happy-customers {
+        color: #fff;
+        background: var(--green);
+        text-align: center;
+    }
+    .fashion-intro {
+        padding: 64px 22px 62px;
+    }
+    .intro-container {
+        max-width: 700px;
+        margin: auto;
+    }
+    .fashion-intro h2 {
+        font-size: clamp(2.2rem, 4vw, 3.35rem);
+        margin-bottom: 20px;
+    }
+    .fashion-intro p {
+        font-size: 1.15rem;
+        line-height: 1.7;
+        margin: auto;
+    }
+    .fashion-intro a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .fashion-product {
+        padding: 72px 22px 62px;
+        background: #fff;
+    }
+    .fashion-product.is-grey {
+        background: var(--light-grey);
+    }
+    .product-container {
+        width: min(100%, 660px);
+        margin: 0 auto;
+    }
+    .fashion-product h2 {
+        font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+        line-height: 1.15;
+        margin-bottom: 23px;
+    }
+    .fashion-product p {
+        font-size: 1.07rem;
+        line-height: 1.65;
+        margin-bottom: 20px;
+    }
+    .product-image {
+        display: block;
+        width: min(100%, 620px);
+        height: auto;
+        max-height: 390px;
+        object-fit: cover;
+        margin: 18px 0 20px;
+    }
+    .shop-link {
+        display: inline-block;
+        background: #080808;
+        color: #fff;
+        border-radius: 100px;
+        padding: 10px 24px;
+        font: 700 .88rem "Playfair Display", Georgia, serif;
+        text-decoration: none;
+    }
+    .shop-link:hover, .shop-link:focus-visible {
+        background: #333;
+    }
+    .happy-customers {
+        padding: 65px 24px 72px;
+    }
+    .happy-customers h2 {
+        font-size: clamp(2.2rem, 4vw, 3.3rem);
+        line-height: 1.1;
+        margin-bottom: 8px;
+    }
+    .happy-customers .subtitle {
+        font-size: clamp(1.1rem, 2vw, 1.55rem);
+        line-height: 1.35;
+        margin: 0 auto 34px;
+        max-width: 490px;
+    }
+    .benefits {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+    .benefit svg {
+        width: 40px;
+        height: 40px;
+        margin: 0 auto 13px;
+        display: block;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .benefit h3 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+    }
+    .benefit p {
+        font-size: .86rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+    @media (max-width: 700px) {
+        .fashion-hero {
+            height: 51vw;
+            min-height: 285px;
+        }
+        .fashion-hero h1 {
+            font-size: clamp(2.6rem, 9.5vw, 4.5rem);
+        }
+        .fashion-intro, .happy-customers {
+            padding: 46px 22px;
+        }
+        .fashion-product {
+            padding: 46px 22px;
+        }
+        .benefits {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px 18px;
+        }
+    }
+    @media (max-width: 420px) {
+        .fashion-hero {
+            min-height: 260px;
+        }
+        .fashion-hero h1 {
+            font-size: 2.7rem;
+        }
+        .fashion-hero p {
+            font-size: 1rem;
+        }
+        .benefits {
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 12px;
+        }
+        .benefit h3 {
+            font-size: .93rem;
+        }
+        .benefit p {
+            font-size: .77rem;
+        }
+    }
   </style>
+  <!-- End of CSS styles -->
 </head>
 <body>
+  <!-- Paste hero block with <header> tag below-->
   <header class="fashion-hero">
     <video autoplay muted loop playsinline poster="assets/videos/hero-still.jpg" aria-hidden="true">
       <source src="assets/videos/hero-video.mp4" type="video/mp4">
@@ -57,12 +244,15 @@
     </div>
   </header>
   <main>
+    <!-- Paste all sections below-->
+    <!-- Introduction section -->
     <section class="fashion-intro" aria-labelledby="intro-heading">
       <div class="intro-container">
         <h2 id="intro-heading">Only the best for you</h2>
         <p>Welcome to Europe's number one fashion retailer. No one rivals our collection of <a href="#hats">hats</a>, <a href="#scarves">scarves</a>, <a href="#tshirts">t-shirts</a>, and <a href="#footwear">footwear</a>. And we place <a href="#happy-customers">customer satisfaction</a> at the heart of all we do.</p>
       </div>
     </section>
+    <!-- Hats section -->
     <section class="fashion-product is-grey" aria-labelledby="hats">
       <div class="product-container">
         <h2 id="hats">Hats</h2>
@@ -72,6 +262,7 @@
         <a class="shop-link" href="#hats" aria-label="Shop the hats collection">Shop the collection</a>
       </div>
     </section>
+    <!-- Scarves section -->
     <section class="fashion-product" aria-labelledby="scarves">
       <div class="product-container">
         <h2 id="scarves">Scarves</h2>
@@ -81,6 +272,7 @@
         <a class="shop-link" href="#scarves" aria-label="Shop the scarves collection">Shop the collection</a>
       </div>
     </section>
+    <!-- T-shirts section -->
     <section class="fashion-product is-grey" aria-labelledby="tshirts">
       <div class="product-container">
         <h2 id="tshirts">T-shirts</h2>
@@ -90,6 +282,7 @@
         <a class="shop-link" href="#tshirts" aria-label="Shop the t-shirts collection">Shop the collection</a>
       </div>
     </section>
+    <!-- Footwear section -->
     <section class="fashion-product" aria-labelledby="footwear">
       <div class="product-container">
         <h2 id="footwear">Footwear</h2>
@@ -99,6 +292,7 @@
         <a class="shop-link" href="#footwear" aria-label="Shop the footwear collection">Shop the collection</a>
       </div>
     </section>
+    <!-- Happy Customers section -->
     <section class="happy-customers" aria-labelledby="happy-customers">
       <h2 id="happy-customers">Happy Customers</h2>
       <p class="subtitle">Over half of Super Snazzy<br> customers are repeat purchasers.</p>
