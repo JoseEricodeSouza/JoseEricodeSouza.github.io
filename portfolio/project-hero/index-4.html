@@ -1,309 +1,273 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Erico 78589 | Portfolio | Sample Hero Block Layout 4</title>
+    <meta name="description" content="Gallery of hero block layouts.">
 
-    <meta name="author" content="Jose Erico de Souza">
-    <meta name="description" content="Claire's Hair salon hero page for my frontend development portfolio.">
+    <!-- Preload the hero image so it appears as soon as possible -->
+    <link rel="preload" as="image" href="assets/img/hair.png">
 
-    <title>Jose Erico | Portfolio | Hero Block 4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style type="text/tailwindcss">
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+        /* Paste CSS styles here */
+		/* ===== Hero (split) ===== */
 
-    <style>
+		@layer components {
 
-        /* GENERAL STYLES */
+			.hero {
+				@apply flex w-full items-center justify-center px-6 py-16 md:px-12 md:py-20;
+			}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+			/* Two columns from lg (1024px): text and image side by side,
+			vertically centred. Below lg they stack, text first. */
+			.hero-split-grid {
+				@apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+			}
 
-        html {
-            scroll-behavior: smooth;
-        }
+			.hero-content {
+				@apply w-full min-w-0;
+			}
 
-        body {
-            font-family: 'Open Sans', sans-serif;
-            color: #33262f;
-            background-color: #ffffff;
-        }
+			/* "Image on left": add hero-split-reverse to the header */
+			.hero-split-reverse .hero-split-media {
+				@apply lg:order-first;
+			}
 
-        /* NAVIGATION */
+			/* Image: fills its column at its natural 4:3 shape */
+			.hero-split-image {
+				@apply block h-auto w-full;
+			}
 
-        nav {
-            background-color: #ffffff;
-            padding: 25px 20px;
-            text-align: center;
-        }
+			/* "Image fills column": add hero-split-fill to the header. The image
+			runs edge to edge and is cropped to fit (object-cover); the text
+			keeps its padding. On phones the image sits on top at 4:3. */
+			.hero-split-fill {
+				@apply items-stretch p-0 md:p-0;
+			}
 
-        nav a {
-            color: #2348c4;
-            text-decoration: underline;
-            margin: 0 8px;
-            font-size: 16px;
-        }
+			.hero-split-fill .hero-split-grid {
+				@apply max-w-none items-stretch gap-0 lg:gap-0;
+			}
 
-        /* HERO BLOCK */
+			.hero-split-fill .hero-content {
+				@apply max-w-xl self-center justify-self-center px-6 py-16 md:px-12 md:py-20 lg:px-16;
+			}
 
-        header {
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f9edf3;
-            padding: 80px 7%;
-        }
+			.hero-split-fill .hero-split-media {
+				@apply relative aspect-[4/3] max-lg:order-first lg:aspect-auto;
+			}
 
-        .hero-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 65px;
-        }
+			.hero-split-fill .hero-split-image {
+				@apply absolute inset-0 h-full w-full object-cover;
+			}
 
-        /* LEFT TEXT COLUMN */
+			.hero-min-height {
+				@apply min-h-[480px] md:min-h-[85vh];
+			}
 
-        .hero-text {
-            max-width: 580px;
-        }
+			.hero h1 {
+				@apply font-sans text-4xl font-normal leading-[1.15] tracking-tight md:text-5xl xl:text-6xl;
+				overflow-wrap: anywhere;
+				white-space: pre-wrap;
+			}
 
-        .offer {
-            display: inline-block;
-            background-color: #f4d3e2;
-            color: #8b365d;
-            font-size: 17px;
-            font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 30px;
-            margin-bottom: 25px;
-        }
+			.hero h2 {
+				@apply mt-6 font-sans text-lg font-normal leading-normal md:text-xl;
+				overflow-wrap: anywhere;
+				white-space: pre-wrap;
+			}
 
-        .hero-text h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(50px, 6vw, 85px);
-            font-weight: 400;
-            letter-spacing: -4px;
-            line-height: 1.15;
-            color: #742d50;
-            margin-bottom: 30px;
-        }
+			/* Badge: a short label above the H1. Its shape and colours
+			are classes in the HTML. */
+			.hero-badge {
+				@apply mb-6 inline-block px-3 py-1.5 text-sm font-normal;
+				overflow-wrap: anywhere;
+				white-space: pre-wrap;
+			}
 
-        .hero-text h2 {
-            font-family: 'Open Sans', sans-serif;
-            font-size: clamp(20px, 2vw, 27px);
-            font-weight: 400;
-            line-height: 1.5;
-            color: #684e5b;
-            margin-bottom: 35px;
-        }
+			/* Buttons: links styled as buttons */
+			.hero-buttons {
+				@apply mt-10 flex flex-wrap gap-4 md:gap-x-6;
+			}
 
-        /* BUTTONS */
+			.hero-button {
+				@apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+			}
 
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+			.hero-button-secondary {
+				@apply bg-transparent;
+			}
 
-        .btn {
-            display: inline-block;
-            padding: 16px 30px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
+			/* Optional icon after the button text */
+			.hero-button-icon {
+				@apply size-5 shrink-0 transition-transform duration-200;
+			}
 
-        .btn-primary {
-            background-color: #8b365d;
-            color: white;
-        }
+			/* Arrows nudge in their direction on hover */
+			.hero-button:hover .hero-icon-nudge-right {
+				@apply motion-safe:translate-x-0.75;
+			}
 
-        .btn-primary:hover {
-            background-color: #60203f;
-        }
+			.hero-button:hover .hero-icon-nudge-up-right {
+				@apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+			}
 
-        .btn-secondary {
-            color: #8b365d;
-            border: 2px solid #8b365d;
-        }
+			/* Text animations: the H2 and buttons start slightly after the H1. */
 
-        .btn-secondary:hover {
-            background-color: #8b365d;
-            color: white;
-        }
+			.hero-animate-from-bottom .hero-badge,
+			.hero-animate-from-bottom h1,
+			.hero-animate-from-bottom h2,
+			.hero-animate-from-bottom .hero-buttons {
+				animation: hero-from-bottom 0.8s ease-out both;
+			}
 
-        /* RIGHT IMAGE COLUMN */
+			.hero-animate-from-left .hero-badge,
+			.hero-animate-from-left h1,
+			.hero-animate-from-left h2,
+			.hero-animate-from-left .hero-buttons {
+				animation: hero-from-left 0.8s ease-out both;
+			}
 
-        .hero-image {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+			.hero-animate-from-right .hero-badge,
+			.hero-animate-from-right h1,
+			.hero-animate-from-right h2,
+			.hero-animate-from-right .hero-buttons {
+				animation: hero-from-right 0.8s ease-out both;
+			}
 
-        .hero-image img {
-            width: 100%;
-            max-width: 490px;
-            height: auto;
-            display: block;
-            object-fit: contain;
-        }
+			.hero-animate-fade .hero-badge,
+			.hero-animate-fade h1,
+			.hero-animate-fade h2,
+			.hero-animate-fade .hero-buttons {
+				animation: hero-fade 1s ease-out both;
+			}
 
-        /* DEMO SECTION */
+			.hero-animate-scale .hero-badge,
+			.hero-animate-scale h1,
+			.hero-animate-scale h2,
+			.hero-animate-scale .hero-buttons {
+				animation: hero-scale 0.8s ease-out both;
+			}
 
-        .salon-info {
-            text-align: center;
-            padding: 70px 20px;
-            background-color: #ffffff;
-        }
+			.hero[class*="hero-animate-"] h2 {
+				animation-delay: 0.15s;
+			}
 
-        .salon-info h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 38px;
-            color: #742d50;
-            margin-bottom: 20px;
-        }
+			.hero[class*="hero-animate-"] .hero-buttons {
+				animation-delay: 0.3s;
+			}
 
-        .salon-info p {
-            font-size: 18px;
-            line-height: 1.7;
-        }
+			/* Stop sideways slides causing a horizontal scrollbar */
+			.hero-animate-from-left,
+			.hero-animate-from-right {
+				overflow-x: clip;
+			}
 
-        /* RESPONSIVE MOBILE */
+			/* Respect visitors who prefer reduced motion */
+			@media (prefers-reduced-motion: reduce) {
+				.hero .hero-badge,
+				.hero h1,
+				.hero h2,
+				.hero .hero-buttons {
+					animation: none !important;
+				}
+			}
 
-        @media (max-width: 768px) {
+		}
 
-            nav {
-                line-height: 2;
-            }
+		@keyframes hero-from-bottom {
+			from { opacity: 0; transform: translateY(1.5rem); }
+			to   { opacity: 1; transform: none; }
+		}
 
-            header {
-                padding: 60px 25px;
-            }
+		@keyframes hero-from-left {
+			from { opacity: 0; transform: translateX(-2rem); }
+			to   { opacity: 1; transform: none; }
+		}
 
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
+		@keyframes hero-from-right {
+			from { opacity: 0; transform: translateX(2rem); }
+			to   { opacity: 1; transform: none; }
+		}
 
-            .hero-text {
-                text-align: center;
-            }
+		@keyframes hero-fade {
+			from { opacity: 0; }
+			to   { opacity: 1; }
+		}
 
-            .hero-text h1 {
-                font-size: 52px;
-                letter-spacing: -2px;
-            }
+		@keyframes hero-scale {
+			from { opacity: 0; transform: scale(0.92); }
+			to   { opacity: 1; transform: none; }
+		}
 
-            .hero-text h2 {
-                font-size: 20px;
-            }
+		header h1 {
+			font-family: 'Playfair Display', serif;
+			letter-spacing: -4px;
+			font-weight: 400;
+		}
 
-            .buttons {
-                justify-content: center;
-            }
-
-            .hero-image img {
-                max-width: 350px;
-            }
-
-        }
 
     </style>
 
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+ <!-- Jose Erico 78589 -->
 </head>
+
 
 <body>
 
-    <!-- NAVIGATION -->
+	<!-- PASTE the hero block HTML under here -->
 
-    <nav>
-        <a href="index-1.html">Hero Block 1</a> |
-        <a href="index-2.html">Hero Block 2</a> |
-        <a href="index-3.html">Hero Block 3</a> |
-        <a href="index-4.html">Hero Block 4</a> |
-        <a href="index-5.html">Hero Block 5</a>
-    </nav>
+	<!-- Hero (split) -->
+	<header class="hero hero-split-reverse hero-split-fill hero-min-height bg-rose-200">
+		<div class="hero-split-grid">
 
-    <!-- HERO BLOCK 4 -->
+			<div class="hero-content">
+				<p class="hero-badge rounded-md bg-purple-600 text-white">10% off all week</p>
+				<h1 class="text-slate-900 tracking-[-0.050em]">Claire’s Hair</h1>
+				<h2 class="text-slate-700 tracking-[-0.025em]">Our team of stylists offer the latest fashions and techniques.</h2>
+				<div class="hero-buttons">
+					<a href="#" class="hero-button rounded-lg bg-red-600 text-white hover:bg-red-500">
+						Book now
+						<svg class="hero-button-icon hero-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+					</a>
+					<a href="#" class="hero-button hero-button-secondary rounded-lg border-rose-600 text-rose-600 hover:border-rose-500 hover:text-rose-500">
+						Our sakin
+						<svg class="hero-button-icon hero-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+					</a>
+				</div>
+			</div>
 
-    <header>
+			<div class="hero-split-media">
+				<img class="hero-split-image" src="assets/img/hair.png" alt="Placeholder image" width="1200" height="900" fetchpriority="high">
+			</div>
 
-        <div class="hero-container">
+		</div>
+	</header>
+	<!-- =============== Do not remove anything below this line ================= -->
 
-            <!-- LEFT COLUMN -->
+	<main>
+			<section class="w-full px-6 py-16 md:px-12 md:py-24 text-center">
+				<p class="text-xl"><a href="index-1.html" class="text-blue-800 underline underline-offset-6">Hero Block 1</a> | 
+				<a href="index-2.html" class="text-blue-800 underline underline-offset-6">Hero Block 2</a> | 
+				<a href="index-3.html" class="text-blue-800 underline underline-offset-6">Hero Block 3</a> | 
+				Hero Block 4 | 
+				<a href="index-5.html" class="text-blue-800 underline underline-offset-6">Hero Block 5</a></p>
+		</section>
 
-            <div class="hero-text">
+	</main>
 
-                <p class="offer">
-                    10% off all week
-                </p>
-
-                <h1>
-                    Claire's Hair
-                </h1>
-
-                <h2>
-                    Our team of stylists offer the latest
-                    fashions and techniques.
-                </h2>
-
-                <div class="buttons">
-
-                    <a href="#salon" class="btn btn-secondary">
-                        Our salon
-                    </a>
-
-                    <a href="#salon" class="btn btn-primary">
-                        Book now
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- RIGHT COLUMN -->
-
-            <div class="hero-image">
-
-                <img
-                    src="assets/img/hair.png"
-                    alt="Claire's Hair salon model"
-                    width="490"
-                    height="550"
-                >
-
-            </div>
-
-        </div>
-
-    </header>
-
-    <!-- EXTRA CONTENT FOR DEMONSTRATION -->
-
-    <main id="salon" class="salon-info">
-
-        <h2>Welcome to Claire's Hair</h2>
-
-        <p>
-            Discover stylish haircuts, beautiful colours
-            and professional salon services.
-        </p>
-
-    </main>
+</body>
 
 </body>
 </html>
