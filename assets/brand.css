@@ -1,0 +1,13 @@
+body {margin:0;background:#091622;color:#edfaff;font-family:"DM Sans",sans-serif}
+h1,h2,h3,h4,.site-nav,.site-footer-name {font-family:"Space Grotesk",sans-serif}
+.bg-neutral-950,.bg-sky-950,.bg-slate-900 {background-color:#091622}
+.bg-neutral-900,.bg-slate-800 {background-color:#122634}
+.text-sky-300,.text-blue-400,.site-nav-link[aria-current] {color:#70f5ca}
+.bg-sky-300 {background-color:#70f5ca;color:#091622}
+.border-sky-300 {border-color:#70f5ca}
+.bg-sky-300:hover {background-color:#ffbc91}
+a.text-sky-300:hover {color:#ffbc91;border-color:#ffbc91}
+:focus-visible {outline:3px solid #ffbc91;outline-offset:4px}
+.error {max-width:680px;margin:12vh auto;padding:24px;text-align:center}
+.error h1 {font-size:clamp(48px,12vw,110px);margin:32px 0 0;color:#70f5ca}
+.error a {display:inline-block;color:#ffbc91;padding:12px}
